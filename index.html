@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahal Dev M S</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #0a0a0f; color: #e2e8f0; overflow-x: hidden; }
+        .font-mono { font-family: 'Fira Code', monospace; }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a0f; }
+        ::-webkit-scrollbar-thumb { background: #6366f1; border-radius: 4px; }
+
+        /* Animated gradient border */
+        .gradient-border {
+            position: relative;
+            border-radius: 1rem;
+            padding: 2px;
+            background: linear-gradient(135deg, #6366f1, #06b6d4, #8b5cf6, #6366f1);
+            background-size: 300% 300%;
+            animation: gradientShift 4s ease infinite;
+        }
+        .gradient-border-inner {
+            background: #12121a;
+            border-radius: calc(1rem - 2px);
+            padding: 2rem;
+            height: 100%;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Hero background particles */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(99, 102, 241, 0.3);
+            pointer-events: none;
+            animation: float linear infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Typing cursor */
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.2em;
+            background: #6366f1;
+            margin-left: 4px;
+            animation: blink 0.8s infinite;
+            vertical-align: text-bottom;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Glow effect */
+        .glow {
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.15), 0 0 60px rgba(99, 102, 241, 0.08);
+        }
+        .glow-cyan {
+            box-shadow: 0 0 30px rgba(6, 182, 212, 0.15), 0 0 60px rgba(6, 182, 212, 0.08);
+        }
+
+        /* Fade-in animation */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Skill bar animation */
+        .skill-fill {
+            width: 0%;
+            transition: width 1.5s ease;
+        }
+        .skill-fill.animate {
+            width: var(--fill);
+        }
+
+        /* Avatar ring */
+        .avatar-ring {
+            background: conic-gradient(#6366f1, #06b6d4, #8b5cf6, #ec4899, #6366f1);
+            padding: 4px;
+            border-radius: 50%;
+            animation: spin 6s linear infinite;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* Card hover */
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.2);
+        }
+
+        /* Nav blur */
+        .nav-blur {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            background: rgba(10, 10, 15, 0.8);
+        }
+
+        /* Timeline */
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #6366f1, #06b6d4);
+            transform: translateX(-50%);
+        }
+        @media (max-width: 768px) {
+            .timeline-line { left: 20px; }
+        }
+
+        /* Tech icon pulse */
+        .tech-icon {
+            transition: all 0.3s ease;
+        }
+        .tech-icon:hover {
+            transform: scale(1.15);
+            filter: drop-shadow(0 0 12px rgba(99, 102, 241, 0.6));
+        }
+
+        /* Section divider */
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #6366f1, #06b6d4, transparent);
+        }
+
+        /* Hero grid background */
+        .hero-grid {
+            background-image:
+                linear-gradient(rgba(99, 102, 241, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(99, 102, 241, 0.05) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        /* Smooth scrolling */
+        html { scroll-behavior: smooth; }
+
+        /* Interest card image */
+        .interest-img {
+            transition: transform 0.5s ease;
+        }
+        .card-hover:hover .interest-img {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- ============ NAVIGATION ============ -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 nav-blur border-b border-white/5 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="#home" class="text-xl font-bold">
+                <span class="text-indigo-400">&lt;</span>Ahal<span class="text-cyan-400">Dev</span><span class="text-indigo-400">/&gt;</span>
+            </a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#home" class="nav-link text-sm text-gray-400 hover:text-indigo-400 transition-colors">Home</a>
+                <a href="#about" class="nav-link text-sm text-gray-400 hover:text-indigo-400 transition-colors">About</a>
+                <a href="#interests" class="nav-link text-sm text-gray-400 hover:text-indigo-400 transition-colors">Interests</a>
+                <a href="#skills" class="nav-link text-sm text-gray-400 hover:text-indigo-400 transition-colors">Skills</a>
+                <a href="#projects" class="nav-link text-sm text-gray-400 hover:text-indigo-400 transition-colors">Projects</a>
+                <a href="#contact" class="nav-link text-sm text-gray-400 hover:text-indigo-400 transition-colors">Contact</a>
+            </div>
+            <button id="menuBtn" class="md:hidden text-gray-400 hover:text-indigo-400 transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobileMenu" class="md:hidden hidden border-t border-white/5 px-6 py-4 space-y-3">
+            <a href="#home" class="block text-sm text-gray-400 hover:text-indigo-400 transition-colors">Home</a>
+            <a href="#about" class="block text-sm text-gray-400 hover:text-indigo-400 transition-colors">About</a>
+            <a href="#interests" class="block text-sm text-gray-400 hover:text-indigo-400 transition-colors">Interests</a>
+            <a href="#skills" class="block text-sm text-gray-400 hover:text-indigo-400 transition-colors">Skills</a>
+            <a href="#projects" class="block text-sm text-gray-400 hover:text-indigo-400 transition-colors">Projects</a>
+            <a href="#contact" class="block text-sm text-gray-400 hover:text-indigo-400 transition-colors">Contact</a>
+        </div>
+    </nav>
+
+    <!-- ============ HERO SECTION ============ -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center hero-grid overflow-hidden">
+        <!-- Particles container -->
+        <div id="particles" class="absolute inset-0 pointer-events-none"></div>
+
+        <!-- Radial gradient overlay -->
+        <div class="absolute inset-0 bg-gradient-to-b from-indigo-950/20 via-transparent to-[#0a0a0f]"></div>
+
+        <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
+            <!-- Avatar -->
+            <div class="flex justify-center mb-8">
+                <div class="avatar-ring">
+                    <div class="w-36 h-36 rounded-full bg-gradient-to-br from-indigo-600 to-cyan-500 flex items-center justify-center text-5xl font-bold text-white">
+                        A
+                    </div>
+                </div>
+            </div>
+
+            <p class="font-mono text-indigo-400 text-sm mb-4 tracking-wider">// hello world, I'm</p>
+            <h1 class="text-5xl md:text-7xl font-black mb-4 leading-tight">
+                <span class="bg-gradient-to-r from-indigo-400 via-cyan-400 to-purple-400 bg-clip-text text-transparent">
+                    Ahal Dev M S
+                </span>
+            </h1>
+            <div class="text-xl md:text-2xl text-gray-400 mb-2 h-10">
+                <span id="typed"></span><span class="cursor"></span>
+            </div>
+            <p class="text-gray-500 text-base md:text-lg mt-4 max-w-2xl mx-auto leading-relaxed">
+                B.Tech Computer Science & Engineering Student — passionate about building innovative solutions with cutting-edge technology.
+            </p>
+
+            <div class="flex items-center justify-center gap-4 mt-10">
+                <a href="#about" class="px-8 py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-full font-medium transition-all hover:shadow-lg hover:shadow-indigo-500/30 text-sm">
+                    Explore More ↓
+                </a>
+                <a href="#contact" class="px-8 py-3 border border-indigo-500/30 hover:border-indigo-400 text-indigo-400 rounded-full font-medium transition-all text-sm">
+                    Get In Touch
+                </a>
+            </div>
+
+            <!-- Social links -->
+            <div class="flex items-center justify-center gap-6 mt-10">
+                <a href="https://github.com/" target="_blank" class="text-gray-500 hover:text-indigo-400 transition-colors" title="GitHub">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                </a>
+                <a href="https://linkedin.com/" target="_blank" class="text-gray-500 hover:text-cyan-400 transition-colors" title="LinkedIn">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                </a>
+                <a href="mailto:ahaldev@example.com" class="text-gray-500 hover:text-purple-400 transition-colors" title="Email">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
+            <span class="text-xs text-gray-600 tracking-widest uppercase">Scroll</span>
+            <div class="w-5 h-8 border-2 border-gray-600 rounded-full flex justify-center pt-1">
+                <div class="w-1 h-2 bg-indigo-400 rounded-full animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ ABOUT SECTION ============ -->
+    <section id="about" class="py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="section-divider mb-20"></div>
+            <div class="text-center mb-16 fade-up">
+                <p class="font-mono text-indigo-400 text-sm mb-2">01. // about me</p>
+                <h2 class="text-4xl md:text-5xl font-bold">Who I Am</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="fade-up">
+                    <div class="gradient-border glow">
+                        <div class="gradient-border-inner">
+                            <div class="font-mono text-sm leading-relaxed">
+                                <p class="text-gray-500 mb-1">// about.js</p>
+                                <p><span class="text-purple-400">const</span> <span class="text-cyan-400">ahalDev</span> = {</p>
+                                <p class="ml-4"><span class="text-green-400">name</span>: <span class="text-amber-300">"Ahal Dev M S"</span>,</p>
+                                <p class="ml-4"><span class="text-green-400">education</span>: <span class="text-amber-300">"B.Tech CSE"</span>,</p>
+                                <p class="ml-4"><span class="text-green-400">passions</span>: [</p>
+                                <p class="ml-8"><span class="text-amber-300">"IoT"</span>,</p>
+                                <p class="ml-8"><span class="text-amber-300">"AI/ML"</span>,</p>
+                                <p class="ml-8"><span class="text-amber-300">"Web Development"</span>,</p>
+                                <p class="ml-8"><span class="text-amber-300">"Problem Solving"</span></p>
+                                <p class="ml-4">],</p>
+                                <p class="ml-4"><span class="text-green-400">goal</span>: <span class="text-amber-300">"Build impactful tech"</span></p>
+                                <p>};</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fade-up space-y-6">
+                    <p class="text-gray-300 text-lg leading-relaxed">
+                        Hey there! I'm <span class="text-indigo-400 font-semibold">Ahal Dev M S</span>, a passionate B.Tech Computer Science & Engineering student with a deep curiosity for how technology can shape the future.
+                    </p>
+                    <p class="text-gray-400 leading-relaxed">
+                        My journey in tech spans across multiple exciting domains — from connecting physical devices to the cloud with <span class="text-cyan-400">IoT</span>, to teaching machines to think with <span class="text-purple-400">AI & Machine Learning</span>, to crafting beautiful digital experiences through <span class="text-indigo-400">Web Development</span>.
+                    </p>
+                    <p class="text-gray-400 leading-relaxed">
+                        I believe in the power of continuous learning and love diving into new technologies, building projects, and solving real-world problems through code.
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-4 pt-4">
+                        <div class="text-center p-4 bg-white/5 rounded-xl border border-white/5">
+                            <div class="text-3xl font-bold text-indigo-400">CSE</div>
+                            <div class="text-xs text-gray-500 mt-1">B.Tech Branch</div>
+                        </div>
+                        <div class="text-center p-4 bg-white/5 rounded-xl border border-white/5">
+                            <div class="text-3xl font-bold text-cyan-400">3+</div>
+                            <div class="text-xs text-gray-500 mt-1">Areas of Interest</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ INTERESTS SECTION ============ -->
+    <section id="interests" class="py-24 px-6 bg-gradient-to-b from-[#0a0a0f] via-[#0f0f1a] to-[#0a0a0f]">
+        <div class="max-w-6xl mx-auto">
+            <div class="section-divider mb-20"></div>
+            <div class="text-center mb-16 fade-up">
+                <p class="font-mono text-indigo-400 text-sm mb-2">02. // what excites me</p>
+                <h2 class="text-4xl md:text-5xl font-bold">Areas of Interest</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- IoT Card -->
+                <div class="fade-up card-hover gradient-border glow">
+                    <div class="gradient-border-inner p-0 overflow-hidden">
+                        <div class="h-44 overflow-hidden">
+                            <img src="https://images.pexels.com/photos/57007/pexels-photo-57007.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="IoT" class="w-full h-full object-cover interest-img opacity-70">
+                        </div>
+                        <div class="p-6">
+                            <div class="w-12 h-12 bg-indigo-500/20 rounded-xl flex items-center justify-center mb-4 -mt-10 relative z-10 border border-indigo-500/30">
+                                <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Internet of Things</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed">Building smart, connected devices and systems. From sensors to cloud — bridging the physical and digital worlds with embedded systems and real-time data.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI/ML Card -->
+                <div class="fade-up card-hover gradient-border glow-cyan" style="animation-delay: 0.1s">
+                    <div class="gradient-border-inner p-0 overflow-hidden">
+                        <div class="h-44 overflow-hidden">
+                            <img src="https://images.pexels.com/photos/17483874/pexels-photo-17483874.png?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="AI/ML" class="w-full h-full object-cover interest-img opacity-70">
+                        </div>
+                        <div class="p-6">
+                            <div class="w-12 h-12 bg-cyan-500/20 rounded-xl flex items-center justify-center mb-4 -mt-10 relative z-10 border border-cyan-500/30">
+                                <svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">AI & Machine Learning</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed">Exploring neural networks, deep learning, and intelligent systems. Fascinated by how machines can learn, adapt, and make decisions from data.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Web Dev Card -->
+                <div class="fade-up card-hover gradient-border glow" style="animation-delay: 0.2s">
+                    <div class="gradient-border-inner p-0 overflow-hidden">
+                        <div class="h-44 overflow-hidden">
+                            <img src="https://images.pexels.com/photos/17279851/pexels-photo-17279851.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="Web Development" class="w-full h-full object-cover interest-img opacity-70">
+                        </div>
+                        <div class="p-6">
+                            <div class="w-12 h-12 bg-purple-500/20 rounded-xl flex items-center justify-center mb-4 -mt-10 relative z-10 border border-purple-500/30">
+                                <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Web Development</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed">Crafting responsive, modern web applications with clean code and beautiful UI. From frontend frameworks to backend APIs — full-stack development.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SKILLS SECTION ============ -->
+    <section id="skills" class="py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="section-divider mb-20"></div>
+            <div class="text-center mb-16 fade-up">
+                <p class="font-mono text-indigo-400 text-sm mb-2">03. // my toolkit</p>
+                <h2 class="text-4xl md:text-5xl font-bold">Skills & Technologies</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Skill bars -->
+                <div class="fade-up space-y-6">
+                    <h3 class="text-lg font-semibold text-indigo-400 mb-4">Programming & Frameworks</h3>
+
+                    <div>
+                        <div class="flex justify-between mb-2"><span class="text-sm text-gray-300">Python</span><span class="text-xs text-gray-500">Advanced</span></div>
+                        <div class="h-2 bg-white/5 rounded-full overflow-hidden"><div class="skill-fill h-full bg-gradient-to-r from-indigo-500 to-cyan-500 rounded-full" style="--fill: 85%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2"><span class="text-sm text-gray-300">JavaScript / HTML / CSS</span><span class="text-xs text-gray-500">Advanced</span></div>
+                        <div class="h-2 bg-white/5 rounded-full overflow-hidden"><div class="skill-fill h-full bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full" style="--fill: 80%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2"><span class="text-sm text-gray-300">C / C++</span><span class="text-xs text-gray-500">Intermediate</span></div>
+                        <div class="h-2 bg-white/5 rounded-full overflow-hidden"><div class="skill-fill h-full bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full" style="--fill: 70%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2"><span class="text-sm text-gray-300">TensorFlow / ML Libraries</span><span class="text-xs text-gray-500">Intermediate</span></div>
+                        <div class="h-2 bg-white/5 rounded-full overflow-hidden"><div class="skill-fill h-full bg-gradient-to-r from-purple-500 to-pink-500 rounded-full" style="--fill: 65%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2"><span class="text-sm text-gray-300">Arduino / Embedded C</span><span class="text-xs text-gray-500">Intermediate</span></div>
+                        <div class="h-2 bg-white/5 rounded-full overflow-hidden"><div class="skill-fill h-full bg-gradient-to-r from-green-500 to-cyan-500 rounded-full" style="--fill: 72%"></div></div>
+                    </div>
+                </div>
+
+                <!-- Tech icons grid -->
+                <div class="fade-up">
+                    <h3 class="text-lg font-semibold text-cyan-400 mb-6">Technologies I Work With</h3>
+                    <div class="grid grid-cols-3 sm:grid-cols-4 gap-4">
+                        <div class="tech-icon flex flex-col items-center gap-2 p-4 bg-white/5 rounded-xl border border-white/5 hover:border-indigo-500/30 cursor-default">
+                            <span class="text-2xl">🐍</span>
+                            <span class="text-xs text-gray-400">Python</span>
+                        </div>
+                        <div class="tech-icon flex flex-col items-center gap-2 p-4 bg-white/5 rounded-xl border border-white/5 hover:border-indigo-500/30 cursor-default">
+                            <span class="text-2xl">⚡</span>
+                            <span class="text-xs text-gray-400">JavaScript</span>
+                        </div>
+                        <div class="tech-icon flex flex-col items-center gap-2 p-4 bg-white/5 rounded-xl border border-white/5 hover:border-indigo-500/30 cursor-default">
+                            <span class="text-2xl">🌐</span>
+                            <span class="text-xs text-gray-400">HTML/CSS</span>
+                        </div>
+                        <div class="tech-icon flex flex-col items-center gap-2 p-4 bg-white/5 rounded-xl border border-white/5 hover:border-indigo-500/30 cursor-default">
+                            <span class="text-2xl">⚛️</span>
+                            <span class="text-xs text-gray-400">React</span>
+                        </div>
+                        <div class="tech-icon flex flex-col items-center gap-2 p-4 bg-white/5 rounded-xl border border-white/5 hover:border-indigo-500/30 cursor-default">
+                            <span class="text-2xl">🤖</span>
+                            <span class="text-xs text-gray-400">TensorFlow</span>
+                        </div>
+                        <div class="tech-icon flex flex-col items-center gap-2 p-4 bg-white/5 rounded-xl border border-white/5 hover:border-indigo-500/30 cursor-default">
+                            <span class="text-2xl">📡</span>
+                            <span class="text-xs text-gray-400">Arduino</span>
+                        </div>
+                        <div class="tech-icon flex flex-col items-center gap-2 p-4 bg-white/5 rounded-xl border border-white/5 hover:border-indigo-500/30 cursor-default">
+                            <span class="text-2xl">🍓</span>
+                            <span class="text-xs text-gray-400">Raspberry Pi</span>
+                        </div>
+                        <div class="tech-icon flex flex-col items-center gap-2 p-4 bg-white/5 rounded-xl border border-white/5 hover:border-indigo-500/30 cursor-default">
+                            <span class="text-2xl">🐙</span>
+                            <span class="text-xs text-gray-400">Git/GitHub</span>
+                        </div>
+                        <div class="tech-icon flex flex-col items-center gap-2 p-4 bg-white/5 rounded-xl border border-white/5 hover:border-indigo-500/30 cursor-default">
+                            <span class="text-2xl">🗄️</span>
+                            <span class="text-xs text-gray-400">MySQL</span>
+                        </div>
+                        <div class="tech-icon flex flex-col items-center gap-2 p-4 bg-white/5 rounded-xl border border-white/5 hover:border-indigo-500/30 cursor-default">
+                            <span class="text-2xl">🐧</span>
+                            <span class="text-xs text-gray-400">Linux</span>
+                        </div>
+                        <div class="tech-icon flex flex-col items-center gap-2 p-4 bg-white/5 rounded-xl border border-white/5 hover:border-indigo-500/30 cursor-default">
+                            <span class="text-2xl">☁️</span>
+                            <span class="text-xs text-gray-400">Cloud</span>
+                        </div>
+                        <div class="tech-icon flex flex-col items-center gap-2 p-4 bg-white/5 rounded-xl border border-white/5 hover:border-indigo-500/30 cursor-default">
+                            <span class="text-2xl">🔗</span>
+                            <span class="text-xs text-gray-400">REST APIs</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ PROJECTS SECTION ============ -->
+    <section id="projects" class="py-24 px-6 bg-gradient-to-b from-[#0a0a0f] via-[#0f0f1a] to-[#0a0a0f]">
+        <div class="max-w-6xl mx-auto">
+            <div class="section-divider mb-20"></div>
+            <div class="text-center mb-16 fade-up">
+                <p class="font-mono text-indigo-400 text-sm mb-2">04. // things I've built</p>
+                <h2 class="text-4xl md:text-5xl font-bold">Projects</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="fade-up card-hover bg-[#12121a] rounded-xl border border-white/5 overflow-hidden group">
+                    <div class="h-2 bg-gradient-to-r from-indigo-500 to-cyan-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <svg class="w-10 h-10 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+                            <div class="flex gap-3">
+                                <a href="#" class="text-gray-500 hover:text-indigo-400 transition-colors">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2 group-hover:text-indigo-400 transition-colors">Smart Home IoT System</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-4">An IoT-based home automation system using Arduino and sensors to monitor and control appliances remotely via a web dashboard.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 text-xs bg-indigo-500/10 text-indigo-400 rounded-full border border-indigo-500/20">Arduino</span>
+                            <span class="px-3 py-1 text-xs bg-cyan-500/10 text-cyan-400 rounded-full border border-cyan-500/20">IoT</span>
+                            <span class="px-3 py-1 text-xs bg-purple-500/10 text-purple-400 rounded-full border border-purple-500/20">Python</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="fade-up card-hover bg-[#12121a] rounded-xl border border-white/5 overflow-hidden group">
+                    <div class="h-2 bg-gradient-to-r from-cyan-500 to-purple-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <svg class="w-10 h-10 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+                            <div class="flex gap-3">
+                                <a href="#" class="text-gray-500 hover:text-indigo-400 transition-colors">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2 group-hover:text-cyan-400 transition-colors">ML Image Classifier</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-4">A deep learning image classification model built with TensorFlow/Keras that can identify and categorize objects with high accuracy.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 text-xs bg-indigo-500/10 text-indigo-400 rounded-full border border-indigo-500/20">Python</span>
+                            <span class="px-3 py-1 text-xs bg-cyan-500/10 text-cyan-400 rounded-full border border-cyan-500/20">TensorFlow</span>
+                            <span class="px-3 py-1 text-xs bg-purple-500/10 text-purple-400 rounded-full border border-purple-500/20">Keras</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="fade-up card-hover bg-[#12121a] rounded-xl border border-white/5 overflow-hidden group">
+                    <div class="h-2 bg-gradient-to-r from-purple-500 to-pink-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <svg class="w-10 h-10 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+                            <div class="flex gap-3">
+                                <a href="#" class="text-gray-500 hover:text-indigo-400 transition-colors">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2 group-hover:text-purple-400 transition-colors">Portfolio Website</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-4">This very portfolio website! A responsive, animated single-page application showcasing my skills, interests, and projects.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 text-xs bg-indigo-500/10 text-indigo-400 rounded-full border border-indigo-500/20">HTML</span>
+                            <span class="px-3 py-1 text-xs bg-cyan-500/10 text-cyan-400 rounded-full border border-cyan-500/20">Tailwind</span>
+                            <span class="px-3 py-1 text-xs bg-purple-500/10 text-purple-400 rounded-full border border-purple-500/20">JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12 fade-up">
+                <a href="https://github.com/" target="_blank" class="inline-flex items-center gap-2 px-6 py-3 border border-indigo-500/30 hover:border-indigo-400 text-indigo-400 rounded-full font-medium transition-all text-sm hover:bg-indigo-500/10">
+                    <span>View More on GitHub</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ CONTACT SECTION ============ -->
+    <section id="contact" class="py-24 px-6">
+        <div class="max-w-3xl mx-auto">
+            <div class="section-divider mb-20"></div>
+            <div class="text-center fade-up">
+                <p class="font-mono text-indigo-400 text-sm mb-2">05. // let's connect</p>
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">Get In Touch</h2>
+                <p class="text-gray-400 text-lg leading-relaxed mb-10 max-w-lg mx-auto">
+                    I'm always open to new opportunities, collaborations, and conversations about tech. Feel free to reach out!
+                </p>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="fade-up gradient-border glow">
+                <div class="gradient-border-inner">
+                    <form id="contactForm" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2">Name</label>
+                                <input type="text" placeholder="Your Name" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-gray-300 placeholder-gray-600 focus:outline-none focus:border-indigo-500 transition-colors text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2">Email</label>
+                                <input type="email" placeholder="you@example.com" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-gray-300 placeholder-gray-600 focus:outline-none focus:border-indigo-500 transition-colors text-sm">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2">Message</label>
+                            <textarea rows="5" placeholder="Your message..." class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-gray-300 placeholder-gray-600 focus:outline-none focus:border-indigo-500 transition-colors resize-none text-sm"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3 bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white rounded-xl font-medium transition-all hover:shadow-lg hover:shadow-indigo-500/20 text-sm">
+                            Send Message 🚀
+                        </button>
+                    </form>
+                    <p id="formMsg" class="text-center text-sm mt-4 text-green-400 hidden">Thanks! Message sent successfully (demo).</p>
+                </div>
+            </div>
+
+            <!-- Social links row -->
+            <div class="flex items-center justify-center gap-6 mt-12 fade-up">
+                <a href="https://github.com/" target="_blank" class="flex items-center gap-2 px-5 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl transition-all text-sm text-gray-400 hover:text-white">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    GitHub
+                </a>
+                <a href="https://linkedin.com/" target="_blank" class="flex items-center gap-2 px-5 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl transition-all text-sm text-gray-400 hover:text-white">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    LinkedIn
+                </a>
+                <a href="mailto:ahaldev@example.com" class="flex items-center gap-2 px-5 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl transition-all text-sm text-gray-400 hover:text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    Email
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="border-t border-white/5 py-8 px-6">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <p class="text-gray-600 text-sm">
+                Designed & Built by <span class="text-indigo-400">Ahal Dev M S</span>
+            </p>
+            <p class="text-gray-700 text-xs font-mono">
+                &lt;/&gt; with ❤️ and ☕
+            </p>
+        </div>
+    </footer>
+
+    <!-- ============ JAVASCRIPT ============ -->
+    <script>
+        // ---- Typing animation ----
+        const phrases = [
+            "IoT Enthusiast 📡",
+            "AI/ML Explorer 🤖",
+            "Web Developer 💻",
+            "Problem Solver 🧩",
+            "B.Tech CSE Student 🎓",
+            "Tech Innovator 🚀"
+        ];
+        let phraseIdx = 0, charIdx = 0, isDeleting = false;
+        const typedEl = document.getElementById('typed');
+
+        function typeEffect() {
+            const current = phrases[phraseIdx];
+            if (isDeleting) {
+                typedEl.textContent = current.substring(0, charIdx--);
+            } else {
+                typedEl.textContent = current.substring(0, charIdx++);
+            }
+
+            let delay = isDeleting ? 40 : 80;
+
+            if (!isDeleting && charIdx > current.length) {
+                delay = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIdx < 0) {
+                isDeleting = false;
+                phraseIdx = (phraseIdx + 1) % phrases.length;
+                delay = 400;
+            }
+            setTimeout(typeEffect, delay);
+        }
+        typeEffect();
+
+        // ---- Floating particles ----
+        const particlesContainer = document.getElementById('particles');
+        function createParticle() {
+            const p = document.createElement('div');
+            p.classList.add('particle');
+            const size = Math.random() * 6 + 2;
+            p.style.width = size + 'px';
+            p.style.height = size + 'px';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.bottom = '-10px';
+            const dur = Math.random() * 10 + 8;
+            p.style.animationDuration = dur + 's';
+            p.style.animationDelay = Math.random() * 5 + 's';
+            const colors = [
+                'rgba(99, 102, 241, 0.3)',
+                'rgba(6, 182, 212, 0.3)',
+                'rgba(139, 92, 246, 0.3)',
+                'rgba(236, 72, 153, 0.2)'
+            ];
+            p.style.background = colors[Math.floor(Math.random() * colors.length)];
+            particlesContainer.appendChild(p);
+            setTimeout(() => p.remove(), (dur + 5) * 1000);
+        }
+        setInterval(createParticle, 600);
+        for (let i = 0; i < 15; i++) setTimeout(createParticle, i * 200);
+
+        // ---- Scroll animations (Intersection Observer) ----
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Animate skill bars
+                    entry.target.querySelectorAll('.skill-fill').forEach(bar => {
+                        bar.classList.add('animate');
+                    });
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // ---- Navbar scroll effect ----
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            const scrollY = window.scrollY;
+            if (scrollY > 100) {
+                navbar.style.borderBottomColor = 'rgba(255,255,255,0.08)';
+            } else {
+                navbar.style.borderBottomColor = 'rgba(255,255,255,0.02)';
+            }
+            lastScroll = scrollY;
+        });
+
+        // ---- Mobile menu toggle ----
+        document.getElementById('menuBtn').addEventListener('click', () => {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        });
+        // Close mobile menu on link click
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobileMenu').classList.add('hidden');
+            });
+        });
+
+        // ---- Contact form (demo) ----
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const msg = document.getElementById('formMsg');
+            msg.classList.remove('hidden');
+            setTimeout(() => msg.classList.add('hidden'), 4000);
+            e.target.reset();
+        });
+
+        // ---- Active nav link highlighting ----
+        const sections = document.querySelectorAll('section[id]');
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY + 200;
+            sections.forEach(section => {
+                const top = section.offsetTop;
+                const height = section.offsetHeight;
+                const id = section.getAttribute('id');
+                const link = document.querySelector(`.nav-link[href="#${id}"]`);
+                if (link) {
+                    if (scrollY >= top && scrollY < top + height) {
+                        link.classList.add('text-indigo-400');
+                        link.classList.remove('text-gray-400');
+                    } else {
+                        link.classList.remove('text-indigo-400');
+                        link.classList.add('text-gray-400');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
